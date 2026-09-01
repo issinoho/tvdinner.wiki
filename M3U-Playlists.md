@@ -109,6 +109,20 @@ that download goes through this entry. There's no handler hook for
 mpv-android (or any player registered for the M3U MIME types) as the
 handler.
 
+### `tvdinner:` links (1.35.0+)
+
+A `tvdinner:` link *does* have a browser hook. The desktop entry claims
+the `x-scheme-handler/tvdinner` scheme, and tvdinner unwraps a URL
+argument of the form `tvdinner:https://host/playlist.m3u` to the plain
+URL before loading it (`url-tvg` guide and all). So a
+`tvdinner:https://…/playlist.m3u` link opens **straight in tvdinner** —
+the browser hands the URL over after one remembered "Open tvdinner?"
+prompt, nothing is saved to Downloads, and there's no application
+picker. `tvtimes`' **Play** button emits one of these on desktop (see
+[tvtimes' Export Feeds](https://github.com/issinoho/tvtimes/wiki/Export-Feeds)).
+`tvdinner default-handler` registers the scheme along with the `.m3u`
+types.
+
 ## Everything else
 
 Once loaded, an M3U playlist behaves exactly like every other
