@@ -74,16 +74,27 @@ window alongside. `Exec` is `tvdinner %f` — the file is passed exactly
 as if you'd typed `tvdinner /path/to/playlist.m3u`.
 
 It does **not** make itself the default handler — an `.m3u` is just as
-often a local music playlist for an audio player. To make tvdinner the
-default:
+often a local music playlist for an audio player — so the first
+double-click still shows an application picker. To make tvdinner the
+default and skip that dialog (**1.34.0+**):
 
 ```
-xdg-mime default tvdinner.desktop audio/x-mpegurl audio/mpegurl application/vnd.apple.mpegurl
+tvdinner default-handler
+```
+
+That runs `xdg-mime default tvdinner.desktop <the M3U MIME types>` for
+you, writing your own `~/.config/mimeapps.list` (no root, nothing
+system-wide) and verifying the result. Undo it from a file manager's
+**Open With** dialog, or by editing that file. By hand:
+
+```
+xdg-mime default tvdinner.desktop audio/x-mpegurl audio/mpegurl application/x-mpegurl application/vnd.apple.mpegurl
 xdg-mime query default audio/x-mpegurl      # confirm: tvdinner.desktop
 ```
 
-Running from source instead of a package? Install the entry per-user
-from the checkout:
+Running from source instead of a package? `tvdinner default-handler`
+also drops a `~/.local/share/applications/tvdinner.desktop` when it
+can't find an installed one. By hand:
 
 ```
 install -Dm644 data/tvdinner.desktop ~/.local/share/applications/tvdinner.desktop
