@@ -56,6 +56,48 @@ See [VOD Browsing & Resume](VOD-Browsing-and-Resume) for how the `m`
 browser itself works. This is opt-in and repeatable — nothing changes
 for an existing playlist unless you name a group.
 
+## Opening `.m3u` files from the desktop (Linux)
+
+*New in 1.33.0.*
+
+The `.deb` and `.rpm` install a desktop entry
+(`/usr/share/applications/tvdinner.desktop`) and an icon, registering
+tvdinner as an opener for `.m3u` / `.m3u8` files. It then appears in a
+file manager's **Open With** menu, and in the "what should I do with
+this file?" prompt a browser shows after downloading a playlist. The
+MIME types covered are `audio/x-mpegurl`, `audio/mpegurl`,
+`application/x-mpegurl` and `application/vnd.apple.mpegurl`.
+
+The entry is `Terminal=true`: tvdinner is a keyboard-driven TUI, so the
+desktop launches it inside your terminal emulator, with mpv's own video
+window alongside. `Exec` is `tvdinner %f` — the file is passed exactly
+as if you'd typed `tvdinner /path/to/playlist.m3u`.
+
+It does **not** make itself the default handler — an `.m3u` is just as
+often a local music playlist for an audio player. To make tvdinner the
+default:
+
+```
+xdg-mime default tvdinner.desktop audio/x-mpegurl audio/mpegurl application/vnd.apple.mpegurl
+xdg-mime query default audio/x-mpegurl      # confirm: tvdinner.desktop
+```
+
+Running from source instead of a package? Install the entry per-user
+from the checkout:
+
+```
+install -Dm644 data/tvdinner.desktop ~/.local/share/applications/tvdinner.desktop
+install -Dm644 data/tvdinner.svg ~/.local/share/icons/hicolor/scalable/apps/tvdinner.svg
+update-desktop-database ~/.local/share/applications
+```
+
+A plain `https://…/playlist.m3u` **link** in a browser is still the
+browser's decision: it normally downloads the file, and *then* opening
+that download goes through this entry. There's no handler hook for
+`https` itself. On Android the same download-then-open path works with
+mpv-android (or any player registered for the M3U MIME types) as the
+handler.
+
 ## Everything else
 
 Once loaded, an M3U playlist behaves exactly like every other
