@@ -37,6 +37,45 @@ The table itself never shows a saved token or credential, only a
 (`%APPDATA%\tvdinner\bookmarks.json` on Windows; override with
 `--bookmarks-file`).
 
+### Managing bookmarks non-interactively
+
+The same file can be read and written without the picker — for a
+dotfiles setup, a provisioning script, or another tool that wants to
+register a source as a bookmark (add a row whose `--url` is a merged
+M3U playlist and `--epg` its XMLTV, and that provider is one `ENTER`
+away next time you open the picker):
+
+```
+tvdinner bookmarks list [--json]
+tvdinner bookmarks add --name NAME --url URL [--epg URL] [--channel C] [--tmdb-api-token TOKEN] [--replace] [--json]
+tvdinner bookmarks edit NAME|INDEX [--name NAME] [--url URL] [--epg URL | --clear-epg] [--channel C | --clear-channel] [--tmdb-api-token TOKEN | --clear-tmdb-api-token] [--json]
+tvdinner bookmarks remove NAME|INDEX [--json]
+```
+
+- **`list`** prints the saved rows. Login credentials in a bookmark's
+  URL are masked and its TMDB token is shown only as `(set)`, the same
+  as the picker. `--json` instead emits the raw `bookmarks.json` array —
+  real URLs and tokens, the same bytes you could read from the file
+  itself — for a script to consume.
+- **`add`** appends a row. `--url` accepts anything the `URL` argument
+  normally does (see [Home](Home)). A name that's already taken is
+  refused unless `--replace`, which overwrites that row **in place**,
+  keeping its position in the list.
+- **`edit`** changes fields on an existing row; anything you don't pass
+  keeps its current value. `--clear-epg` / `--clear-channel` /
+  `--clear-tmdb-api-token` unset an optional field.
+- **`edit`** and **`remove`** identify the row by an exact bookmark
+  **name**, or by its **1-based position** in `list` (an all-digits
+  argument is always read as a position, never a name).
+- `add` / `edit` / `remove` take `--json` to print the affected row
+  instead of a one-line status message. All four exit non-zero on a
+  bad name, a duplicate, or nothing matching.
+
+Writes go through a temp file and an atomic rename, so running one of
+these while the picker (or another `tvdinner bookmarks` process) has the
+file open never leaves it half-written. `--bookmarks-file`, `--log-file`
+and `--no-log` work on every verb.
+
 ## Backup & restore
 
 ```
