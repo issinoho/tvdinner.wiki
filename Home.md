@@ -27,14 +27,16 @@ file". Pick whichever row matches what you're pointing it at:
 | A Stalker Portal / Ministra login (MAG box) | `stalker://host:port/portal/path?mac=...` | Live channels, no EPG | [Stalker Portal](Stalker-Portal) |
 | An HDHomeRun network tuner | `hdhomerun://host` | Live channels, EPG only with a paid DVR subscription | [HDHomeRun](HDHomeRun) |
 | A Plex Media Server | `plex://host:port?X-Plex-Token=...` | A movie/TV library browser — no live channels at all | [Plex Media Server](Plex-Media-Server) |
+| A [tvtimes](https://github.com/issinoho/tvtimes) account | `tvtimes://host?token=...` | Its whole merged line-up + corrected guide, as one M3U source | [tvtimes](tvtimes) |
 | A local video file | `~/Videos/Movie (2020).mkv` | Direct playback, guessed title, optional TMDB metadata | [Local Video Files](Local-Video-Files) |
 | A YouTube video link | `https://youtube.com/watch?v=...` | Direct playback via mpv's own yt-dlp hook, plus an info overlay | [YouTube](YouTube) |
 
-Live-channel sources (M3U, Xtream, Stalker, HDHomeRun) all normalize
-into the same channel/playlist model, so the program guide, favorites,
-recording, and scheduling work identically regardless of which one you
-used — only how you *load* channels differs between them, which is
-what each of those pages actually covers. Plex, local files, and
+Live-channel sources (M3U, Xtream, Stalker, HDHomeRun, tvtimes) all
+normalize into the same channel/playlist model, so the program guide,
+favorites, recording, and scheduling work identically regardless of
+which one you used — only how you *load* channels differs between them,
+which is what each of those pages actually covers. (tvtimes is the
+shallowest of those: its URL is pure sugar for an M3U + XMLTV pair.) Plex, local files, and
 YouTube are all on-demand instead: no channel list or live guide, just
 something to browse to or point directly at and play.
 
