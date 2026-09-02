@@ -70,6 +70,38 @@ Two details worth knowing:
   `--time-shift`/`--epg-shifts` on a tvtimes source — if a channel still
   looks off, fix it in tvtimes so every downstream player benefits.
 
+## Recording from the tvtimes watchlist
+
+Add `--record-watchlist` and tvdinner polls the account's watchlist every
+15 minutes, scheduling a recording for each upcoming airing anyone on it
+has flagged:
+
+```
+tvdinner 'tvtimess://tv.example.com?token=...' --record-watchlist
+```
+
+Press **Remind me** (or **Watch this title**) in the tvtimes web app —
+from your phone, on the bus — and the box at home records it. Its
+[scheduled-recording engine](Recording-and-Scheduling) does the actual
+work; this just feeds it.
+
+- The watchlist is **per user** but the export token is **per account**,
+  so a shared household account records what *anyone* on it flagged,
+  de-duplicated per broadcast.
+- Entries created this way are tagged in `schedule.json` and reconciled
+  on every poll — un-watchlist something in tvtimes and its pending
+  recording disappears too.
+- **Recordings you scheduled by hand from the guide are never touched**,
+  and if one already covers an airing the watchlist also wants, no
+  duplicate is added beside it.
+- Times arrive already clock-shift corrected, so they line up with the
+  guide rather than with raw feed time.
+- The usual caveat: there's no background service, so tvdinner has to
+  still be running when the recording's time comes.
+
+A failed poll (server down, box off the network) is logged and retried
+on the next tick — it never drops recordings already scheduled.
+
 ## Playing a single channel instead
 
 tvtimes' **Play** button on a programme emits a `tvdinner:` link that

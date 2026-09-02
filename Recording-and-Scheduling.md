@@ -53,6 +53,15 @@ Only one recording can happen at a time. If an overlapping schedule
 never got a turn, it shows up here under **Missed**, with the reason
 why (plus an on-screen notification when it happens).
 
+## Scheduling from a tvtimes watchlist
+
+On a [tvtimes](tvtimes) source, `--record-watchlist` fills this schedule
+automatically from that account's watchlist — press **Remind me** in the
+tvtimes web app on your phone and this box records it. Entries it adds
+are reconciled on every poll and are marked as its own, so they never
+collide with the ones you scheduled by hand here. See the
+[tvtimes page](tvtimes#recording-from-the-tvtimes-watchlist).
+
 ## Watching recordings back
 
 `w` opens the recordings browser, grouped by date:
