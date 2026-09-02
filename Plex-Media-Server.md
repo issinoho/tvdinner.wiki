@@ -23,7 +23,11 @@ as a full-screen overlay, plus a synthetic **On Deck** row first —
 pulled from Plex's own server-wide on-deck feed (movies you left
 partway through, and the next unwatched episode of any show you're
 partway through), so picking up where you left off doesn't need
-navigating into a specific library first.
+navigating into a specific library first. In the On Deck row an episode
+is shown under its **season poster** rather than an episode screengrab —
+an at-a-glance "which show am I mid-way through" cue. Everywhere else
+(inside a season's own episode list, search results) an episode keeps
+its own still.
 
 Each row shows its poster/cover art plus year, content rating, Plex's
 own audience score, and (for a movie or episode) resolution
