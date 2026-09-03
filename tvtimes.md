@@ -173,7 +173,10 @@ tvdinner 'tvtimess://tv.example.com?token=...' \
 ```
 
 Every one of these rides the same export token -- there's no second
-credential and no per-feature pairing. tvtimes' own
+credential and no per-feature pairing. The feeds behind them are ordinary
+HTTP and are documented as OpenAPI, if you want to build something else
+against the same account:
+[tvtimes Export API](https://issinoho.github.io/tvtimes/api/). tvtimes' own
 [Pairing with tvdinner](https://github.com/issinoho/tvtimes/wiki/Pairing-With-tvdinner)
 page covers the other side of each.
 
