@@ -102,6 +102,39 @@ work; this just feeds it.
 A failed poll (server down, box off the network) is logged and retried
 on the next tick — it never drops recordings already scheduled.
 
+## Reporting what you watched back
+
+`--report-watch-state` posts what you watch on this source back to the
+tvtimes account every 15 minutes, so its **web guide dims and ticks the
+programmes you've already seen**:
+
+```
+tvdinner 'tvtimess://tv.example.com?token=...' --report-watch-state \
+    --device-name 'living room'
+```
+
+- Only **live-channel** watches from *this* feed are sent. A local file, a
+  YouTube video, a Plex episode or a channel from another playlist has no
+  tvtimes channel to attribute to and is skipped.
+- What goes over the wire is plain **start/stop intervals**, never
+  "programme X was watched". tvtimes derives which programmes those cover
+  by overlapping them against its own guide — so a guide refresh, or
+  correcting a channel's [clock shift](Program-Guide-and-Favorites),
+  updates the answer with nothing re-reported.
+- A programme counts as watched once half of it, or 30 minutes, is
+  covered. Flicking past doesn't count; half a three-hour film isn't
+  demanded either.
+- The **last week** of [history](Watch-History-and-Stats) is resent on
+  every tick rather than tracked as "already sent". tvtimes de-duplicates,
+  so a restart or a spell offline catches up by itself with no local
+  bookkeeping to fall out of step.
+- `--device-name` labels the box, so a household with more than one player
+  can tell them apart.
+
+This is the only thing the export token can **write**, and it stays narrow
+— it appends intervals for channels already on the account and nothing
+else. Leave the flag off and nothing is ever written.
+
 ## Playing a single channel instead
 
 tvtimes' **Play** button on a programme emits a `tvdinner:` link that
