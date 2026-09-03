@@ -27,7 +27,7 @@ file". Pick whichever row matches what you're pointing it at:
 | A Stalker Portal / Ministra login (MAG box) | `stalker://host:port/portal/path?mac=...` | Live channels, no EPG | [Stalker Portal](Stalker-Portal) |
 | An HDHomeRun network tuner | `hdhomerun://host` | Live channels, EPG only with a paid DVR subscription | [HDHomeRun](HDHomeRun) |
 | A Plex Media Server | `plex://host:port?X-Plex-Token=...` | A movie/TV library browser — no live channels at all | [Plex Media Server](Plex-Media-Server) |
-| A [tvtimes](https://github.com/issinoho/tvtimes) account | `tvtimes://host?token=...` | Its whole merged line-up + corrected guide, as one M3U source | [tvtimes](tvtimes) |
+| A [tvtimes](https://github.com/issinoho/tvtimes) account | `tvtimes://host?token=...` | Its whole merged line-up + corrected guide, plus watchlist recording, watched state and favourites | [tvtimes](tvtimes) |
 | A local video file | `~/Videos/Movie (2020).mkv` | Direct playback, guessed title, optional TMDB metadata | [Local Video Files](Local-Video-Files) |
 | A YouTube video link | `https://youtube.com/watch?v=...` | Direct playback via mpv's own yt-dlp hook, plus an info overlay | [YouTube](YouTube) |
 

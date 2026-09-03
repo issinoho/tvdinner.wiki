@@ -135,6 +135,48 @@ This is the only thing the export token can **write**, and it stays narrow
 — it appends intervals for channels already on the account and nothing
 else. Leave the flag off and nothing is ever written.
 
+## Sharing favourites
+
+```
+tvdinner 'tvtimess://tv.example.com?token=...' --sync-favourites
+```
+
+Stars set in the tvtimes web app appear in tvdinner's
+[guide](Program-Guide-and-Favorites), read from that account's favourites
+feed at startup.
+
+**Additive and one-way.** Un-starring in tvtimes never removes a
+favourite here. `favorites.json` records only channel names, with no note
+of where each came from, so a two-way reconcile couldn't tell "removed
+upstream" from "added locally" -- and quietly deleting a favourite you
+set yourself is the worse failure of the two. Press `h` to un-star it
+here.
+
+## Jumping back to the web guide
+
+`T` (shift-t) opens the tvtimes web app for whatever's on the current
+channel -- the reverse of tvtimes' own **Play** button.
+
+It lands on tvtimes' *search* page for the programme title rather than the
+exact guide cell. tvtimes' grid is virtualised, so pointing at one cell
+would need scroll-to-row support there; finding the thing by name is what
+you actually want from this end, and it needs nothing. With no EPG data
+for the channel it just opens tvtimes itself.
+
+## Everything at once
+
+```
+tvdinner 'tvtimess://tv.example.com?token=...' \
+    --record-watchlist \
+    --report-watch-state --device-name 'living room' \
+    --sync-favourites
+```
+
+Every one of these rides the same export token -- there's no second
+credential and no per-feature pairing. tvtimes' own
+[Pairing with tvdinner](https://github.com/issinoho/tvtimes/wiki/Pairing-With-tvdinner)
+page covers the other side of each.
+
 ## Playing a single channel instead
 
 tvtimes' **Play** button on a programme emits a `tvdinner:` link that
