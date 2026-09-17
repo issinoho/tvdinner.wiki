@@ -3,8 +3,10 @@
 A command-line IPTV/media player built on `mpv`, with a TiviMate-style
 on-screen program guide, rich EPG integration, and on-demand browsing
 for Plex, local files, and YouTube. Primarily developed for and
-packaged on Linux (`.deb`/`.rpm`); also packaged for Windows as a
-self-contained installer.
+packaged on Linux — an Ubuntu PPA
+([`ppa:issinoho/tvdinner`](https://launchpad.net/~issinoho/+archive/ubuntu/tvdinner),
+covering 24.04 and 26.04), plus standalone `.deb`/`.rpm` packages; also
+packaged for Windows as a self-contained installer.
 
 This wiki is the deep dive into each source and feature. For install
 instructions, the full CLI options table, and a quick command
