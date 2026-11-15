@@ -37,9 +37,9 @@ the TV interface and plays streams with Android's own player
    **Install unknown apps** for Downloader (on Fire OS 8, tap *About →
    Fire TV Stick* seven times first).
 2. Install **Downloader** (AFTVnews) from the Amazon Appstore.
-3. In Downloader, enter
-   `https://github.com/issinoho/radiotimes/releases/latest/download/radiotimes.apk`
-   (or its short code) and install.
+3. In Downloader, enter the code **8716486** (it fetches
+   `https://github.com/issinoho/radiotimes/releases/latest/download/radiotimes.apk`,
+   always the latest release) and install.
 
 Not supported: Fire TV devices on Vega OS (e.g. Fire TV Stick 4K
 Select), which don't run Android apps.
