@@ -8,6 +8,9 @@ packaged on Linux — an Ubuntu PPA
 covering 24.04 and 26.04), plus standalone `.deb`/`.rpm` packages; also
 packaged for Windows as a self-contained installer.
 
+On a Fire TV? See **[radiotimes](radiotimes)**: tvdinner's engine with a
+TV interface, set up from your phone.
+
 This wiki is the deep dive into each source and feature. For install
 instructions, the full CLI options table, and a quick command
 cheat-sheet, see the [README](https://github.com/issinoho/tvdinner#readme)
@@ -55,6 +58,8 @@ These work the same way across whichever source(s) apply to them:
 - **[VOD Browsing & Resume](VOD-Browsing-and-Resume)** — Xtream/Stalker's
   own VOD APIs, pulling an M3U group into the VOD browser, and
   resuming anything you left partway through.
+- **[radiotimes (Fire TV)](radiotimes)** — tvdinner on an Amazon Fire
+  TV Stick: tvtimes line-up, guide over the picture, HDHomeRun, Plex.
 - **[Casting to Chromecast](Casting-to-Chromecast)** — send whatever's
   currently playing to a Chromecast device on your LAN.
 - **[TMDB Ratings & Metadata](TMDB-Ratings-and-Metadata)** — gold-star

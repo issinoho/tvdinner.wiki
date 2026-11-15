@@ -8,7 +8,8 @@ publishes both behind a single rotatable token.
 
 Point tvdinner at it and you get that whole merged line-up, guide
 included, as one source — the natural split being *tvtimes is where you
-plan, tvdinner is where you watch*.
+plan, tvdinner is where you watch*. On a Fire TV, the same link works in
+[radiotimes](radiotimes).
 
 ## The URL
 
